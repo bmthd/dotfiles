@@ -5,7 +5,7 @@ set -euo pipefail
 # Assert through grep -F rather than a bare `[[ $s == *"..."* ]]`: when one of
 # these fails it prints what was actually produced, which is what you need to
 # see when the notice is assembled from several printf calls.
-contains() { printf '%s' "$2" | grep -qF -- "$1"; }
+contains() { grep -qF -- "$1" <<< "$2"; }
 assert_contains() {
   contains "$1" "$2" || { printf 'expected to find %s in:\n%s\n' "$1" "$2" >&2; exit 1; }
 }
@@ -321,7 +321,7 @@ dotfiles_update_notice_check >/dev/null
 }
 
 printf '%s\n' "$(date +%s)" > "$config_dir/last-update-check"
-if dotfiles_update_notice_check | grep -q '更新があります'; then
+if grep -q '更新があります' < <(dotfiles_update_notice_check); then
   echo "check interval was ignored" >&2
   exit 1
 fi

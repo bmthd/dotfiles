@@ -20,7 +20,7 @@ set -euo pipefail
 repo="$(git rev-parse --show-toplevel)"
 
 # Nothing staged that these tests cover.
-if ! git diff --cached --name-only | grep -qE '^(\.mise\.toml|mise\.lock)$'; then
+if ! grep -qE '^(\.mise\.toml|mise\.lock)$' < <(git diff --cached --name-only); then
     exit 0
 fi
 

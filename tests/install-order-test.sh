@@ -79,7 +79,7 @@ if [[ "$mise_run_line" != *"-fsSL"* ]]; then
   exit 1
 fi
 
-if ! grep -vE '^\s*#' "$install_sh" | grep -q 'set -o pipefail'; then
+if ! grep -q 'set -o pipefail' < <(grep -vE '^\s*#' "$install_sh"); then
   echo "✗ install.sh never enables pipefail, so a failed curl in \`curl | sh\`" >&2
   echo "  is masked by the exit status of the shell it feeds" >&2
   exit 1
