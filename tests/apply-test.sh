@@ -642,11 +642,11 @@ printf '%s' "$skip_result" | jq -e '.result == "applied" and .skillsTask == "ski
   printf 'an apply that changes no skill did not skip setup:skills:\n%s\n' "$skip_result" >&2
   exit 1
 }
-if mise_tasks_run | grep -qx 'run setup:skills'; then
+if grep -qx 'run setup:skills' < <(mise_tasks_run); then
   printf 'setup:skills ran although skillsTask was skip:\n%s\n' "$(<"$mise_log")" >&2
   exit 1
 fi
-mise_tasks_run | grep -qx 'run --skip-deps setup:npm-registry' || {
+grep -qx 'run --skip-deps setup:npm-registry' < <(mise_tasks_run) || {
   printf 'skipping setup:skills also dropped setup:npm-registry:\n%s\n' "$(<"$mise_log")" >&2
   exit 1
 }
@@ -659,7 +659,7 @@ apply_with_skills_head "$skills_head" | jq -e '.skillsTask == "run"' >/dev/null 
   echo 'apply skipped setup:skills although bmthd/skills had moved' >&2
   exit 1
 }
-mise_tasks_run | grep -qx 'run setup:skills' || {
+grep -qx 'run setup:skills' < <(mise_tasks_run) || {
   printf 'setup:skills did not run although bmthd/skills had moved:\n%s\n' "$(<"$mise_log")" >&2
   exit 1
 }
