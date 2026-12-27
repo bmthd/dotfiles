@@ -377,35 +377,52 @@ backend = "vfox:oci"
 
 [[tools.opencode]]
 version = "2.3.2"
-backend = "aqua:anomalyco/opencode"
+backend = "github:anomalyco/opencode"
+
+[tools.opencode.options]
+version_prefix = "v"
 
 [tools.opencode."platforms.linux-arm64"]
 checksum = "sha256:9d10185acdb72336e086e699ca363a6065f410fd3c1caed0dc8046e95ac06ccb"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-arm64.tar.gz"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404505"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-arm64-musl"]
-checksum = "sha256:9d10185acdb72336e086e699ca363a6065f410fd3c1caed0dc8046e95ac06ccb"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-arm64.tar.gz"
+checksum = "sha256:2148ba748f5410177868ed67d59ef70626cb6bd4fb2abc5177c807adfdc24fc3"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404439"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-x64"]
 checksum = "sha256:563b5d663637226b6e3bb4bb6803281bc39b0d2cd88db06d674b6420aab009b0"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-x64.tar.gz"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404629"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-x64-baseline"]
 checksum = "sha256:563b5d663637226b6e3bb4bb6803281bc39b0d2cd88db06d674b6420aab009b0"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-x64.tar.gz"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404629"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-x64-musl"]
-checksum = "sha256:563b5d663637226b6e3bb4bb6803281bc39b0d2cd88db06d674b6420aab009b0"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-x64.tar.gz"
+checksum = "sha256:4e952a67874cfdb4f53eeae5840f9813acc9f109c10e61bc26020271f56d7d84"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404608"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:563b5d663637226b6e3bb4bb6803281bc39b0d2cd88db06d674b6420aab009b0"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-linux-x64.tar.gz"
+checksum = "sha256:4e952a67874cfdb4f53eeae5840f9813acc9f109c10e61bc26020271f56d7d84"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761404608"
+provenance = "github-attestations"
 
 [tools.opencode."platforms.macos-arm64"]
 checksum = "sha256:31ab5a06a29edc7e49b895f35c2b64ebfe7c7f0437b0f2581b006efcd79fee1a"
-url = "https://opencode.ai/files/bin/2.3.2/opencode-darwin-arm64.zip"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/761403224"
+provenance = "github-attestations"
 
 [[tools.pnpm]]
 version = "12.23.0"

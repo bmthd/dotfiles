@@ -68,7 +68,7 @@ checksum による保護は mise ではなく backend の性質です。
 policy が必須とし、下のチェックが検証するのもこの 2 つです。lockfile にあるほかの platform variation はそのまま残し、ここでは主張しません:
 
 <!-- coverage:checksum:start -->
-`aqua:anomalyco/opencode`, `aqua:astral-sh/uv`, `aqua:cli/cli`, `aqua:cloudflare/cloudflared`, `aqua:jqlang/jq`, `aqua:modem-dev/hunk`, `aqua:pnpm/pnpm`, `aqua:x-motemen/ghq`, `core:bun`, `core:node`, `github:rtk-ai/rtk`
+`aqua:astral-sh/uv`, `aqua:cli/cli`, `aqua:cloudflare/cloudflared`, `aqua:jqlang/jq`, `aqua:modem-dev/hunk`, `aqua:pnpm/pnpm`, `aqua:x-motemen/ghq`, `core:bun`, `core:node`, `github:anomalyco/opencode`, `github:rtk-ai/rtk`
 <!-- coverage:checksum:end -->
 
 version と backend しか記録していないもの。上の補集合であり、許可リストの例外と同じ集合です:
@@ -80,7 +80,7 @@ version と backend しか記録していないもの。上の補集合であり
 さらに検証済みの provenance を lockfile に持つもの:
 
 <!-- coverage:provenance:start -->
-`aqua:astral-sh/uv`, `aqua:cli/cli`, `aqua:jqlang/jq`, `aqua:modem-dev/hunk`, `aqua:pnpm/pnpm`
+`aqua:astral-sh/uv`, `aqua:cli/cli`, `aqua:jqlang/jq`, `aqua:modem-dev/hunk`, `aqua:pnpm/pnpm`, `github:anomalyco/opencode`
 <!-- coverage:provenance:end -->
 
 この 4 つのリストは、CI のたびに [`tests/mise-pins-test.sh`](../tests/mise-pins-test.sh) が `mise.lock` と突き合わせます。
